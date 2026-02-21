@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magnet Net – Full Functional Social</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    body {
+      background-color: #0f0f11;
+      color: #e4e6eb;
+      min-height: 100vh;
+    }
+
+    /* Dark theme with blue accent */
+    :root {
+      --bg-primary: #18191a;
+      --bg-secondary: #242526;
+      --accent-blue: #2374e1;
+      --accent-hover: #2e89ff;
+      --text-primary: #e4e6eb;
+      --text-secondary: #b0b3b8;
+      --divider: #3e4042;
+    }
+
+    /* Top Navigation */
+    .top-bar {
+      background-color: #1e1f23;
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2f3035;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .nav-link {
+      color: #b0b3b8;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #2f3136;
+      color: white;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border: 2px solid var(--accent-blue);
+    }
+
+    /* Main Container */
+    .app-container {
+      display: flex;
+      padding: 1.5rem;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Left Sidebar - Profile Card */
+    .left-sidebar {
+      flex: 0 0 280px;
+    }
+
+    .profile-card {
+      background: #1e1f23;
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      position: sticky;
+      top: 80px;
+    }
+
+    .cover-photo {
+      height: 90px;
+      background: linear-gradient(145deg, #1e3c72, #2a5298);
+      border-radius: 12px 12px 0 0;
+      margin: -1.5rem -1rem 1rem -1rem;
+      position: relative;
+    }
+
+    .profile-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #2c2f33;
+      border: 4px solid #1e1f23;
+      margin: -45px auto 0.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: white;
+      background-color: #2374e1;
+      overflow: hidden;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #2374e1;
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin: 0.5rem 0;
+    }
+
+    .owner-title {
+      color: #9aa3b2;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.2rem;
+    }
+
+    .social-links a {
+      color: #b0b7c4;
+      font-size: 1.6rem;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent-blue);
+      transform: scale(1.1);
+    }
+
+    /* Main Feed */
+    .main-feed {
+      flex: 1;
+      max-width: 620px;
+    }
+
+    /* Create Post Box */
+    .create-post-box {
+      background: #1e1f23;
+      border-radius: 16px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .post-input-area {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .post-input-area textarea {
+      flex: 1;
+      background: #2a2c30;
+      border: 1px solid #3a3c40;
+      border-radius: 20px;
+      padding: 0.8rem 1rem;
+      color: white;
+      resize: none;
+      min-height: 80px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .post-input-area textarea:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .post-attachments {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      padding-left: 3.5rem;
+    }
+
+    .attach-btn {
+      background: #2f3136;
+      border: none;
+      color: #b0b3b8;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .attach-btn:hover {
+      background: #404348;
+      color: white;
+    }
+
+    .attach-btn i {
+      color: var(--accent-blue);
+    }
+
+    .file-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+      padding-left: 3.5rem;
+    }
+
+    .preview-item {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--accent-blue);
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-item .remove-preview {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #2f3136;
+    }
+
+    .btn-post {
+      background: var(--accent-blue);
+      color: white;
+      border: none;
+      padding: 0.6rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-post:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-post:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Posts Feed */
+    .posts-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .post-card {
+      background: #1e1f23;
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .post-header {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .post-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      overflow: hidden;
+    }
+
+    .post-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .post-author-info h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .post-time {
+      font-size: 0.8rem;
+      color: #8e939e;
+    }
+
+    .post-content {
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .post-media {
+      margin: 1rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      max-height: 400px;
+    }
+
+    .post-media img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      background: #0a0a0c;
+    }
+
+    .post-stats {
+      display: flex;
+      gap: 2rem;
+      padding: 0.8rem 0;
+      color: #8e939e;
+      border-bottom: 1px solid #2f3136;
+    }
+
+    .post-interactions {
+      display: flex;
+      gap: 2rem;
+      padding: 0.5rem 0;
+    }
+
+    .interact-btn {
+      background: none;
+      border: none;
+      color: #8e939e;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      transition: 0.2s;
+    }
+
+    .interact-btn:hover {
+      background: #2f3136;
+      color: var(--accent-blue);
+    }
+
+    .interact-btn.liked {
+      color: var(--accent-blue);
+    }
+
+    .interact-btn.delete-btn:hover {
+      color: #f87171;
+    }
+
+    .edit-controls {
+      display: flex;
+      gap: 0.5rem;
+      margin-left: auto;
+    }
+
+    .edit-btn, .delete-btn {
+      background: #2f3136;
+      border: none;
+      color: #b0b3b8;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .edit-btn:hover {
+      background: var(--accent-blue);
+      color: white;
+    }
+
+    .edit-mode textarea {
+      width: 100%;
+      background: #2a2c30;
+      border: 1px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 0.8rem;
+      color: white;
+      margin: 0.5rem 0;
+      resize: vertical;
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+    }
+
+    /* Right Sidebar - Chat */
+    .right-sidebar {
+      flex: 0 0 280px;
+    }
+
+    .chat-panel {
+      background: #1e1f23;
+      border-radius: 16px;
+      padding: 1.2rem;
+      position: sticky;
+      top: 80px;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .chat-user {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.6rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chat-user:hover {
+      background: #2f3136;
+    }
+
+    .online-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #31a24c;
+      margin-right: 0.3rem;
+    }
+
+    .chat-messages {
+      height: 300px;
+      overflow-y: auto;
+      margin: 1rem 0;
+      padding: 0.5rem;
+    }
+
+    .message {
+      margin-bottom: 1rem;
+      max-width: 80%;
+    }
+
+    .message.sent {
+      margin-left: auto;
+    }
+
+    .message-bubble {
+      background: #2f3136;
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .message.sent .message-bubble {
+      background: var(--accent-blue);
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: #2f3136;
+      border-radius: 30px;
+      padding: 0.3rem 1rem;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: white;
+      padding: 0.5rem 0;
+      outline: none;
+    }
+
+    .chat-input-area button {
+      background: none;
+      border: none;
+      color: var(--accent-blue);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    /* Hidden sections for page navigation */
+    .hidden {
+      display: none;
+    }
+
+    /* Settings page */
+    .settings-page {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #1e1f23;
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .settings-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #2f3136;
+    }
+
+    /* Profile page */
+    .profile-page {
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .profile-cover {
+      height: 200px;
+      background: linear-gradient(145deg, #1e3c72, #2a5298);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .profile-details {
+      background: #1e1f23;
+      border-radius: 0 0 16px 16px;
+      padding: 0 2rem 2rem;
+      margin-top: -50px;
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .btn {
+      background: #2f3136;
+      border: none;
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .app-container {
+        flex-direction: column;
+      }
+      .left-sidebar, .right-sidebar {
+        flex: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-bar">
+    <div class="logo">Magnet Net</div>
+    <div class="nav-links">
+      <span class="nav-link active" onclick="switchPage('home')">Home</span>
+      <span class="nav-link" onclick="switchPage('profile')">Profile</span>
+      <span class="nav-link" onclick="switchPage('settings')">Settings</span>
+      <span class="nav-link" onclick="switchPage('chat')">Chat</span>
+    </div>
+    <div class="user-badge">
+      <span>Pasindu ✔️</span>
+      <div class="avatar">PN</div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="app-container" id="appContainer">
+    <!-- Content will be loaded dynamically -->
+  </div>
+
+  <!-- Templates (hidden) -->
+  <div style="display: none;" id="home-template">
+    <!-- Left Sidebar -->
+    <div class="left-sidebar">
+      <div class="profile-card">
+        <div class="cover-photo"></div>
+        <div class="profile-photo" id="ownerProfilePhoto">
+          <img src="" alt="Profile" id="profilePhotoImg" style="display: none;">
+          <span id="profileInitial">PN</span>
+        </div>
+        <div class="verified-badge">
+          <i class="fas fa-check-circle"></i> Verified Owner
+        </div>
+        <div class="owner-title">Pasindu Nilupul • Owner @ Magnet Net</div>
+        <div style="margin: 1rem 0;">
+          <p><i class="fa-regular fa-id-card"></i> Building the future of social media</p>
+        </div>
+        <!-- Social Links Integration -->
+        <div class="social-links">
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Feed -->
+    <div class="main-feed">
+      <!-- Create Post Box -->
+      <div class="create-post-box">
+        <div class="post-input-area">
+          <div class="post-avatar">PN</div>
+          <textarea id="postContent" placeholder="What's on your mind, Pasindu?" rows="3"></textarea>
+        </div>
+        
+        <!-- File Upload Area -->
+        <div class="post-attachments">
+          <label class="attach-btn">
+            <i class="fa-regular fa-image"></i> Photo
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="previewImage(this)">
+          </label>
+          <span class="attach-btn"><i class="fa-regular fa-video"></i> Video</span>
+        </div>
+
+        <!-- Image Preview -->
+        <div id="imagePreview" class="file-preview"></div>
+
+        <!-- Post Action -->
+        <div class="post-actions">
+          <button class="btn-post" onclick="createPost()" id="postBtn">Post</button>
+        </div>
+      </div>
+
+      <!-- Posts Feed -->
+      <div class="posts-feed" id="postsFeed">
+        <!-- Posts will be loaded here -->
+      </div>
+    </div>
+
+    <!-- Right Sidebar - Chat -->
+    <div class="right-sidebar">
+      <div class="chat-panel">
+        <div class="chat-header">
+          <span>Messages</span>
+          <span><i class="fa-regular fa-circle"></i> 3 online</span>
+        </div>
+        
+        <!-- Chat Users -->
+        <div class="chat-user" onclick="openChat('amara')">
+          <span class="online-indicator"></span>
+          <span>Amara Perera</span>
+        </div>
+        <div class="chat-user" onclick="openChat('nuwan')">
+          <span class="online-indicator"></span>
+          <span>Nuwan Silva</span>
+        </div>
+        <div class="chat-user" onclick="openChat('kavindi')">
+          <span></span>
+          <span>Kavindi</span>
+        </div>
+        
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+          <div class="message received">
+            <div class="message-bubble">Hi! How are you?</div>
+          </div>
+          <div class="message sent">
+            <div class="message-bubble">I'm good, thanks!</div>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+          <i class="fa-regular fa-face-smile"></i>
+          <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMessage()">
+          <button onclick="sendMessage()"><i class="fa-regular fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Template -->
+  <div style="display: none;" id="profile-template">
+    <div class="profile-page">
+      <div class="profile-cover"></div>
+      <div class="profile-details">
+        <div style="display: flex; gap: 2rem; align-items: flex-end;">
+          <div class="profile-photo" style="width: 120px; height: 120px; font-size: 3rem; border-width: 4px;">
+            <img src="" id="profilePagePhoto" style="display: none;">
+            <span id="profilePageInitial">PN</span>
+          </div>
+          <div>
+            <h2>Pasindu Nilupul <i class="fas fa-check-circle" style="color: #2374e1;"></i></h2>
+            <p>Owner • Magnet Net</p>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="btn btn-primary" onclick="updateProfilePhoto()">Update Profile Photo</button>
+          <button class="btn">Edit Cover</button>
+        </div>
+
+        <div style="margin: 2rem 0;">
+          <h4>Bio</h4>
+          <p>Building the future of social media. Connect with me!</p>
+        </div>
+
+        <div>
+          <h4>Contact Info</h4>
+          <p><i class="fa-regular fa-envelope"></i> pasindu@magnet.net</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Template -->
+  <div style="display: none;" id="settings-template">
+    <div class="settings-page">
+      <h2>Account Settings</h2>
+      <div class="settings-item">
+        <span>Profile Visibility</span>
+        <select style="background: #2f3136; color: white; border: none; padding: 0.5rem; border-radius: 20px;">
+          <option>Public</option>
+          <option>Friends Only</option>
+          <option>Private</option>
+        </select>
+      </div>
+      <div class="settings-item">
+        <span>Notifications</span>
+        <label class="switch">
+          <input type="checkbox" checked> <span class="slider"></span>
+        </label>
+      </div>
+      <div class="settings-item">
+        <span>Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" checked disabled> <span class="slider"></span>
+        </label>
+      </div>
+      <button class="btn btn-primary" style="margin-top: 2rem;" onclick="saveSettings()">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- Chat Full Template -->
+  <div style="display: none;" id="chat-template">
+    <div style="width: 100%; max-width: 800px; margin: 0 auto; background: #1e1f23; border-radius: 16px; padding: 2rem;">
+      <h2>Private Messaging</h2>
+      <div style="display: grid; grid-template-columns: 250px 1fr; gap: 1rem; margin-top: 2rem;">
+        <div style="background: #2f3136; border-radius: 12px; padding: 1rem;">
+          <h4>Active Chats</h4>
+          <div class="chat-user"><span class="online-indicator"></span> Amara</div>
+          <div class="chat-user"><span class="online-indicator"></span> Nuwan</div>
+          <div class="chat-user">Kavindi</div>
+        </div>
+        <div>
+          <div style="height: 400px; background: #2f3136; border-radius: 12px; padding: 1rem; overflow-y: auto;">
+            <!-- Messages would go here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global variables
+    let currentPage = 'home';
+    let posts = [];
+    let currentImageFile = null;
+    let imagePreviewUrl = null;
+    let editingPostId = null;
+
+    // Load posts from localStorage
+    function loadPosts() {
+      const saved = localStorage.getItem('magnet_posts');
+      if (saved) {
+        posts = JSON.parse(saved);
+      } else {
+        // Default posts
+        posts = [
+          {
+            id: Date.now() - 86400000,
+            author: 'Pasindu Nilupul',
+            content: '🔵 Excited to launch Magnet Net! This platform is built for connection. Stay tuned for updates.',
+            image: null,
+            likes: 24,
+            liked: false,
+            time: new Date(Date.now() - 86400000).toISOString()
+          },
+          {
+            id: Date.now() - 3600000,
+            author: 'Magnet Net',
+            content: '🎨 Dark mode + blue accent — just the way you like it. Drop a ❤️ if you love the design!',
+            image: null,
+            likes: 58,
+            liked: false,
+            time: new Date(Date.now() - 3600000).toISOString()
+          }
+        ];
+      }
+      renderPosts();
+    }
+
+    // Save posts to localStorage
+    function savePosts() {
+      localStorage.setItem('magnet_posts', JSON.stringify(posts));
+    }
+
+    // Render posts in feed
+    function renderPosts() {
+      const feed = document.getElementById('postsFeed');
+      if (!feed) return;
+
+      feed.innerHTML = '';
+      
+      // Sort by newest first
+      const sorted = [...posts].sort((a, b) => new Date(b.time) - new Date(a.time));
+      
+      sorted.forEach(post => {
+        const postElement = createPostElement(post);
+        feed.appendChild(postElement);
+      });
+    }
+
+    // Create single post element
+    function createPostElement(post) {
+      const div = document.createElement('div');
+      div.className = 'post-card';
+      div.id = `post-${post.id}`;
+      
+      const timeAgo = getTimeAgo(new Date(post.time));
+      const isOwner = post.author === 'Pasindu Nilupul';
+      
+      div.innerHTML = `
+        <div class="post-header">
+          <div class="post-avatar">${post.author.charAt(0)}</div>
+          <div class="post-author-info">
+            <h4>${post.author} ${isOwner ? '<i class="fas fa-check-circle" style="color:#2374e1;"></i>' : ''}</h4>
+            <div class="post-time">${timeAgo}</div>
+          </div>
+          ${isOwner ? `
+            <div class="edit-controls">
+              <button class="edit-btn" onclick="editPost(${post.id})"><i class="fa-regular fa-pen-to-square"></i> Edit</button>
+              <button class="delete-btn" onclick="deletePost(${post.id})"><i class="fa-regular fa-trash-can"></i> Delete</button>
+            </div>
+          ` : ''}
+        </div>
+        <div class="post-content" id="content-${post.id}">${post.content}</div>
+        ${post.image ? `
+          <div class="post-media">
+            <img src="${post.image}" alt="Post image">
+          </div>
+        ` : ''}
+        <div class="post-stats">
+          <span><i class="fa-regular fa-thumbs-up"></i> ${post.likes} likes</span>
+        </div>
+        <div class="post-interactions">
+          <button class="interact-btn ${post.liked ? 'liked' : ''}" onclick="likePost(${post.id})">
+            <i class="fa-regular fa-thumbs-up"></i> Like
+          </button>
+          <button class="interact-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+          <button class="interact-btn"><i class="fa-regular fa-share-from-square"></i> Share</button>
+        </div>
+      `;
+      
+      return div;
+    }
+
+    // Time ago formatter
+    function getTimeAgo(date) {
+      const seconds = Math.floor((new Date() - date) / 1000);
+      
+      let interval = seconds / 31536000;
+      if (interval > 1) return Math.floor(interval) + 'y ago';
+      interval = seconds / 2592000;
+      if (interval > 1) return Math.floor(interval) + 'mo ago';
+      interval = seconds / 86400;
+      if (interval > 1) return Math.floor(interval) + 'd ago';
+      interval = seconds / 3600;
+      if (interval > 1) return Math.floor(interval) + 'h ago';
+      interval = seconds / 60;
+      if (interval > 1) return Math.floor(interval) + 'm ago';
+      return 'just now';
+    }
+
+    // Create new post
+    function createPost() {
+      const content = document.getElementById('postContent');
+      if (!content.value.trim() && !currentImageFile) return;
+
+      const newPost = {
+        id: Date.now(),
+        author: 'Pasindu Nilupul',
+        content: content.value.trim() || '📷 Shared a photo',
+        image: imagePreviewUrl,
+        likes: 0,
+        liked: false,
+        time: new Date().toISOString()
+      };
+
+      posts.push(newPost);
+      savePosts();
+      
+      // Clear form
+      content.value = '';
+      clearImagePreview();
+      renderPosts();
+      
+      // Show success message
+      alert('✅ Post created successfully!');
+    }
+
+    // Like post
+    function likePost(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        if (post.liked) {
+          post.likes--;
+          post.liked = false;
+        } else {
+          post.likes++;
+          post.liked = true;
+        }
+        savePosts();
+        renderPosts();
+      }
+    }
+
+    // Delete post
+    function deletePost(postId) {
+      if (confirm('Are you sure you want to delete this post?')) {
+        posts = posts.filter(p => p.id !== postId);
+        savePosts();
+        renderPosts();
+      }
+    }
+
+    // Edit post
+    function editPost(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const contentDiv = document.getElementById(`content-${postId}`);
+      const currentContent = post.content;
+      
+      // Create edit interface
+      contentDiv.innerHTML = `
+        <div class="edit-mode">
+          <textarea id="edit-${postId}" rows="3">${currentContent}</textarea>
+          <div class="edit-actions">
+            <button class="btn-post" onclick="saveEdit(${postId})">Save</button>
+            <button class="delete-btn" onclick="cancelEdit(${postId}, '${currentContent}')">Cancel</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Save edited post
+    function saveEdit(postId) {
+      const editTextarea = document.getElementById(`edit-${postId}`);
+      if (!editTextarea) return;
+
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        post.content = editTextarea.value;
+        savePosts();
+        renderPosts();
+      }
+    }
+
+    // Cancel edit
+    function cancelEdit(postId, originalContent) {
+      const contentDiv = document.getElementById(`content-${postId}`);
+      contentDiv.textContent = originalContent;
+    }
+
+    // Image preview for upload
+    function previewImage(input) {
+      if (input.files && input.files[0]) {
+        currentImageFile = input.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          imagePreviewUrl = e.target.result;
+          const previewDiv = document.getElementById('imagePreview');
+          previewDiv.innerHTML = `
+            <div class="preview-item">
+              <img src="${e.target.result}" alt="Preview">
+              <button class="remove-preview" onclick="clearImagePreview()">×</button>
+            </div>
+          `;
+        };
+        
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // Clear image preview
+    function clearImagePreview() {
+      currentImageFile = null;
+      imagePreviewUrl = null;
+      document.getElementById('imagePreview').innerHTML = '';
+      document.getElementById('imageUpload').value = '';
+    }
+
+    // Update profile photo
+    function updateProfilePhoto() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      
+      input.onchange = function(e) {
+        if (e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            // Update profile photo in sidebar
+            const profileImg = document.getElementById('profilePhotoImg');
+            const profileInitial = document.getElementById('profileInitial');
+            profileImg.src = ev.target.result;
+            profileImg.style.display = 'block';
+            profileInitial.style.display = 'none';
+            
+            // Update profile page photo
+            const pagePhoto = document.getElementById('profilePagePhoto');
+            const pageInitial = document.getElementById('profilePageInitial');
+            pagePhoto.src = ev.target.result;
+            pagePhoto.style.display = 'block';
+            pageInitial.style.display = 'none';
+            
+            localStorage.setItem('profilePhoto', ev.target.result);
+          };
+          reader.readAsDataURL(e.target.files[0]);
+        }
+      };
+      
+      input.click();
+    }
+
+    // Load saved profile photo
+    function loadProfilePhoto() {
+      const saved = localStorage.getItem('profilePhoto');
+      if (saved) {
+        const profileImg = document.getElementById('profilePhotoImg');
+        const profileInitial = document.getElementById('profileInitial');
+        profileImg.src = saved;
+        profileImg.style.display = 'block';
+        profileInitial.style.display = 'none';
+        
+        const pagePhoto = document.getElementById('profilePagePhoto');
+        const pageInitial = document.getElementById('profilePageInitial');
+        if (pagePhoto) {
+          pagePhoto.src = saved;
+          pagePhoto.style.display = 'block';
+          pageInitial.style.display = 'none';
+        }
+      }
+    }
+
+    // Chat functions
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      if (input.value.trim()) {
+        const messagesDiv = document.getElementById('chatMessages');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message sent';
+        msgDiv.innerHTML = `<div class="message-bubble">${input.value}</div>`;
+        messagesDiv.appendChild(msgDiv);
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      }
+    }
+
+    function openChat(user) {
+      alert(`Opening chat with ${user}`);
+    }
+
+    // Page switching
+    function switchPage(page) {
+      currentPage = page;
+      const container = document.getElementById('appContainer');
+      
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.textContent.toLowerCase().includes(page)) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Load appropriate template
+      if (page === 'home') {
+        container.innerHTML = document.getElementById('home-template').innerHTML;
+        loadPosts();
+        loadProfilePhoto();
+      } else if (page === 'profile') {
+        container.innerHTML = document.getElementById('profile-template').innerHTML;
+        loadProfilePhoto();
+      } else if (page === 'settings') {
+        container.innerHTML = document.getElementById('settings-template').innerHTML;
+      } else if (page === 'chat') {
+        container.innerHTML = document.getElementById('chat-template').innerHTML;
+      }
+    }
+
+    // Settings save
+    function saveSettings() {
+      alert('Settings saved!');
+    }
+
+    // Initialize
+    window.onload = function() {
+      switchPage('home');
+    };
+  </script>
+</body>
+</html>
